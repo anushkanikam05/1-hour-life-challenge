@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Hour Life Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background Overlay for UI Transformation -->
+        <div id="ui-overlay"></div>
+
+        <!-- Header: Age and Timer -->
+        <header>
+            <div class="header-item">
+                <span class="label">STAGE</span>
+                <h2 id="life-stage">Infancy</h2>
+            </div>
+            <div class="timer-container">
+                <div id="timer-ring"></div>
+                <div id="age-display">0</div>
+                <span class="sub-label">YEARS OLD</span>
+            </div>
+            <div class="header-item">
+                <span class="label">TIME LEFT</span>
+                <h2 id="clock-display">60:00</h2>
+            </div>
+        </header>
+
+        <!-- Main Gameplay Area -->
+        <main id="main-scene">
+            <div id="scenario-card" class="glass hidden">
+                <div id="event-tag">CAREER</div>
+                <h3 id="scenario-text">Loading your fate...</h3>
+                <div id="choices-container">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+
+            <div id="story-teller">
+                <p id="typing-text">Welcome to your life. Every second counts.</p>
+            </div>
+        </main>
+
+        <!-- Stats Dashboard -->
+        <footer class="stats-dashboard glass">
+            <div class="stat-item">
+                <label>😊 Happiness</label>
+                <div class="progress-bar"><div id="stat-happiness" class="fill" style="width: 50%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <label>💰 Wealth</label>
+                <div class="progress-bar"><div id="stat-wealth" class="fill" style="width: 50%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <label>❤️ Health</label>
+                <div class="progress-bar"><div id="stat-health" class="fill" style="width: 50%;"></div></div>
+            </div>
+            <div class="stat-item">
+                <label>👨‍👩‍👧 Social</label>
+                <div class="progress-bar"><div id="stat-social" class="fill" style="width: 50%;"></div></div>
+            </div>
+        </footer>
+
+        <!-- Audio Controls -->
+        <div id="audio-controls">
+            <button id="toggle-music">🎵 Play Music</button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
+        </div>
+    </div>
+
+    <!-- Summary Overlay -->
+    <div id="end-screen" class="hidden">
+        <div class="glass summary-box">
+            <h1 id="end-title">A Life Well Lived</h1>
+            <p id="end-summary"></p>
+            <div id="timeline-recap"></div>
+            <button onclick="location.reload()" class="restart-btn">Live Again</button>
+        </div>
+    </div>
+    <audio id="bg-music" loop autoplay>
+    <source src="bgmusic.mp3" type="audio/mpeg">
+</audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
